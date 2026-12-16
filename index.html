@@ -2131,7 +2131,7 @@ function initHero() {
      it rests while the banner is hovered, the tab is hidden or the banner is off screen. */
   if (loop && !reduceMotion) {
     let timer, onScreen = true, held = false;
-    const arm = () => { clearTimeout(timer); timer = setTimeout(tick, 3000); };
+    const arm = () => { clearTimeout(timer); timer = setTimeout(tick, 4000); };
     function tick() { if (onScreen && !held && !document.hidden && !down && !touching && W() > 0) step(1); arm(); }
     ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(ev => sc.addEventListener(ev, arm, { passive: true }));
     [dots, prev, next].forEach(el => el.addEventListener('click', arm));
