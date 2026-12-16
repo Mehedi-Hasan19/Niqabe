@@ -375,8 +375,6 @@
   .pd-inq { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 9999px; font-size: 14px; font-weight: 600; color: #5A1233;
     background: rgba(var(--purple), .10); border: 1px solid rgba(var(--purple), .32); transition: background-color .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease); }
   .pd-inq:hover, .pd-inq:focus-visible { background: rgba(var(--purple), .18); border-color: rgba(var(--purple), .55); box-shadow: 0 0 0 3px rgba(var(--purple), .14); }
-  .pd-trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: rgba(31,22,26,.66); }
-  .pd-trust li { display: inline-flex; align-items: center; gap: 6px; } .pd-trust svg { color: #5A1233; }
   .acc { display: grid; gap: 10px; max-width: 64rem; margin-inline: auto; }
   .acc-item { border-radius: 1.1rem; scroll-margin-top: 92px; }
   .acc-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 0 18px; border-radius: 1.1rem; font-weight: 600; text-align: left; }
@@ -450,7 +448,6 @@
     #pdView .pd-cta button { min-height: 46px; font-size: 15px; }
     #pdView .pd-inqrow { margin-top: 10px; gap: 10px; }
     #pdView .pd-inq { min-height: 42px; font-size: 13.5px; }
-    #pdView .pd-trust { margin-top: 12px; gap: 6px 14px; font-size: 12px; }
     #pdView .acc { margin-top: 28px; }
   }
 
@@ -605,6 +602,31 @@
   #menuOv.open #drawerLinks > li:nth-child(5) { transition-delay: .20s; }  #menuOv.open #drawerLinks > li:nth-child(6) { transition-delay: .23s; }
   #menuOv.open #drawerLinks > li:nth-child(7) { transition-delay: .26s; }  #menuOv.open #drawerLinks > li:nth-child(8) { transition-delay: .29s; }
   #menuOv.open #drawerLinks > li:nth-child(n+9) { transition-delay: .32s; }
+
+  /* the longer category names need slightly tighter pills to stay on one line from 1280px up */
+  @media (min-width: 769px) { .cat-bar ul { gap: 10px; } .cat-link { padding: 0 16px; } }
+
+  /* ---------- Watch in Motion: cards open a popup ---------- */
+  .vid { cursor: pointer; }
+  .vm-stage { width: min(100%, calc(78svh * 9 / 16)); aspect-ratio: 9 / 16;
+    background: linear-gradient(160deg, rgba(255,255,255,.72), rgba(234,213,223,.55) 55%, rgba(223,194,209,.72)); }
+  .vm-stage video { background: #1F161A; object-fit: contain; opacity: 0; transition: opacity .26s var(--ease); }
+  .vm-stage.has video { opacity: 1; }
+  .vm-stage.has #vmEmpty { opacity: 0; pointer-events: none; }
+  #vmEmpty { transition: opacity .26s var(--ease); }
+
+  /* ---------- Footer links + popup ---------- */
+  .foot-link { display: inline-block; padding: 4px 0; margin: -4px 0; text-align: left; color: inherit; transition: color .22s var(--ease), transform .22s var(--ease); }
+  .foot-link:hover, .foot-link:focus-visible { color: #5A1233; transform: translate3d(3px, 0, 0); }
+  .fl-body { overscroll-behavior: contain; font-size: 14px; line-height: 1.65; color: rgba(31,22,26,.78); }
+  .fl-sec + .fl-sec { margin-top: 18px; }
+  .fl-sec h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: #5A1233; margin-bottom: 6px; }
+  .fl-sec p + p, .fl-sec p + ul, .fl-sec p + ol { margin-top: 8px; }
+  .fl-sec ul, .fl-sec ol { padding-left: 20px; display: grid; gap: 9px; }
+  .fl-sec ul { list-style: disc; } .fl-sec ol { list-style: decimal; }
+  .fl-sec li::marker { color: #B76E79; font-weight: 700; }
+  .fl-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .fl-note { margin-top: 20px; font-size: 12px; color: rgba(31,22,26,.5); }
 </style>
 </head>
 <body class="min-h-screen">
@@ -667,31 +689,31 @@
     <div class="px-1">
       <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-ink">Watch in Motion</h2>
     </div>
-    <!-- VIDEO SHOWCASE: paste your .mp4 link into each src="" (keep autoplay muted loop playsinline). Delete a block for 4 videos; the grid rebalances. -->
+    <!-- VIDEO SHOWCASE: paste your .mp4 link into each src="" (the silent preview). Tapping a card opens it in a popup with sound and controls; add data-full="long-version.mp4" on the <figure> to play a different file there. Delete a block to remove a video. -->
     <div id="showcase" class="rv-wrap relative mt-2 sm:mt-3 -mx-4 sm:-mx-6 md:mx-0" role="region" aria-label="Video showcase">
       <div class="vid-row">
-        <figure class="vid" data-vid>
-          <video src="" controls autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Showcase video 1"></video>
+        <figure class="vid" data-vid tabindex="0" role="button" aria-label="Play video 1">
+          <video src="" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Showcase video 1"></video>
           <figcaption class="vid-label"><span class="vid-play"><i data-lucide="play" class="w-5 h-5 ml-0.5"></i></span><span class="vid-name">Video 1</span></figcaption>
         </figure>
-        <figure class="vid" data-vid>
-          <video src="" controls autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Showcase video 2"></video>
+        <figure class="vid" data-vid tabindex="0" role="button" aria-label="Play video 2">
+          <video src="" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Showcase video 2"></video>
           <figcaption class="vid-label"><span class="vid-play"><i data-lucide="play" class="w-5 h-5 ml-0.5"></i></span><span class="vid-name">Video 2</span></figcaption>
         </figure>
-        <figure class="vid" data-vid>
-          <video src="" controls autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Showcase video 3"></video>
+        <figure class="vid" data-vid tabindex="0" role="button" aria-label="Play video 3">
+          <video src="" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Showcase video 3"></video>
           <figcaption class="vid-label"><span class="vid-play"><i data-lucide="play" class="w-5 h-5 ml-0.5"></i></span><span class="vid-name">Video 3</span></figcaption>
         </figure>
-        <figure class="vid" data-vid>
-          <video src="" controls autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Showcase video 4"></video>
+        <figure class="vid" data-vid tabindex="0" role="button" aria-label="Play video 4">
+          <video src="" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Showcase video 4"></video>
           <figcaption class="vid-label"><span class="vid-play"><i data-lucide="play" class="w-5 h-5 ml-0.5"></i></span><span class="vid-name">Video 4</span></figcaption>
         </figure>
-        <figure class="vid" data-vid>
-          <video src="" controls autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Showcase video 5"></video>
+        <figure class="vid" data-vid tabindex="0" role="button" aria-label="Play video 5">
+          <video src="" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Showcase video 5"></video>
           <figcaption class="vid-label"><span class="vid-play"><i data-lucide="play" class="w-5 h-5 ml-0.5"></i></span><span class="vid-name">Video 5</span></figcaption>
         </figure>
-        <figure class="vid" data-vid>
-          <video src="" controls autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Showcase video 6"></video>
+        <figure class="vid" data-vid tabindex="0" role="button" aria-label="Play video 6">
+          <video src="" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Showcase video 6"></video>
           <figcaption class="vid-label"><span class="vid-play"><i data-lucide="play" class="w-5 h-5 ml-0.5"></i></span><span class="vid-name">Video 6</span></figcaption>
         </figure>
       </div>
@@ -839,9 +861,9 @@
       <!-- three columns on desktop, stacked on phones -->
       <div class="foot-cols grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 lg:gap-10 text-left">
         <div><p class="font-semibold text-ink">Useful Links</p>
-          <ul class="mt-3 space-y-2.5 text-sm text-ink/70"><li>Contact Us</li><li>Order Procedure</li><li>Delivery Rules</li><li>Return Policy</li></ul></div>
+          <ul class="mt-3 space-y-2.5 text-sm text-ink/70"><li><button type="button" class="foot-link" data-fl="contact">Contact Us</button></li><li><button type="button" class="foot-link" data-fl="order">Order Procedure</button></li><li><button type="button" class="foot-link" data-fl="delivery">Delivery Rules</button></li><li><button type="button" class="foot-link" data-fl="return">Return Policy</button></li></ul></div>
         <div><p class="font-semibold text-ink">Policies</p>
-          <ul class="mt-3 space-y-2.5 text-sm text-ink/70"><li>Delivery Rules</li><li>Return Policy</li><li>Terms &amp; Conditions</li><li>Privacy Policy</li></ul></div>
+          <ul class="mt-3 space-y-2.5 text-sm text-ink/70"><li><button type="button" class="foot-link" data-fl="delivery">Delivery Rules</button></li><li><button type="button" class="foot-link" data-fl="return">Return Policy</button></li><li><button type="button" class="foot-link" data-fl="terms">Terms &amp; Conditions</button></li><li><button type="button" class="foot-link" data-fl="privacy">Privacy Policy</button></li></ul></div>
         <!-- social links: change the hrefs here any time -->
         <div><p class="font-semibold text-ink">Stay Connected</p>
           <div class="mt-3 flex flex-wrap gap-3">
@@ -852,7 +874,7 @@
           </div></div>
       </div>
     </div>
-    <div class="mt-10 pt-5 border-t border-plum/10"><p class="text-xs text-ink/50">Copyright © 2026 Niqabe. All rights reserved | Website Designed by: Mehedi Hasan</p></div>
+    <div class="mt-10 pt-5 border-t border-plum/10"><p class="text-xs text-ink/50">Copyright © 2026 Niqabe. All rights reserved | Website Designed by: Niqabe</p></div>
   </div>
 </footer>
 
@@ -999,6 +1021,29 @@
   <div id="qvBox" class="modal-box glass-strong rounded-3xl w-[95vw] max-w-2xl max-h-[90svh] overflow-y-auto relative" role="dialog" aria-modal="true" aria-label="Quick view"></div>
 </div>
 
+<!-- WATCH IN MOTION VIDEO POPUP -->
+<div id="vmOv" class="ov fixed inset-0 z-[60] flex items-center justify-center bg-ink/40 p-3">
+  <div class="modal-box glass-strong rounded-3xl relative w-[min(94vw,400px)] p-2.5 sm:p-3" role="dialog" aria-modal="true" aria-label="Video">
+    <button id="vmClose" type="button" class="absolute top-4 right-4 z-10 min-h-[44px] min-w-[44px] rounded-full badge-glass grid place-items-center" aria-label="Close video"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <div id="vmStage" class="vm-stage relative rounded-2xl overflow-hidden mx-auto">
+      <video id="vmVideo" class="absolute inset-0 w-full h-full" controls playsinline loop preload="metadata"></video>
+      <div id="vmEmpty" class="absolute inset-0 grid place-items-center text-center p-6"><div>
+        <span class="vid-play mx-auto"><i data-lucide="play" class="w-5 h-5 ml-0.5"></i></span>
+        <p id="vmName" class="mt-3 text-sm font-semibold text-plum">Video</p><p class="text-xs text-ink/60 mt-1">This video is coming soon.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER LINKS POPUP (content comes from FOOTER_PAGES in the script) -->
+<div id="flOv" class="ov fixed inset-0 z-[60] flex items-center justify-center bg-ink/40 p-3">
+  <div class="modal-box glass-strong rounded-3xl relative w-[95vw] max-w-lg max-h-[86svh] flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="flTitle">
+    <button id="flClose" type="button" class="hv absolute top-3 right-3 z-10 min-h-[44px] min-w-[44px] rounded-full badge-glass grid place-items-center" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <div class="px-6 pt-6 pb-2 pr-16 shrink-0"><p class="text-[11px] tracking-[.18em] uppercase text-rose font-semibold">Niqabe</p>
+      <h2 id="flTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-plum mt-1"></h2></div>
+    <div id="flBody" class="fl-body px-6 pb-6 pt-2 overflow-y-auto"></div>
+  </div>
+</div>
+
 <!-- QUICK-ACTION ISLAND: Call / Bag / WhatsApp. Fixed, faint until hovered or touched -->
 <div id="island" class="island" role="toolbar" aria-label="Quick actions">
   <a id="islandCall" class="island-btn" href="tel:+8801904444704" aria-label="Call Niqabe" title="Call us"><i data-lucide="phone" class="w-5 h-5"></i></a>
@@ -1049,54 +1094,54 @@ const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); return '#' + [
    Colour names come from COL above. The category keys must match CATEGORIES below.
    ========================================================================== */
 const CATALOG = {
-  'Linen Khimar & Plazzo': { sizes: SZ.free, desc: 'Soft, breathable fabric with a relaxed fit, made for everyday comfort.', rows: [
-    ['Premium Linen Khimar & Plazzo Set', 'Premium Linen', 1850, 2100, 'Bestseller', 'black,mustard,wine'],
-    ['China Linen Khimar & Plazzo', 'China Linen', 1650, 1900, null, 'navy,sand,black'],
+  'Linen Khimar & Palazzo': { sizes: SZ.free, desc: 'Soft, breathable fabric with a relaxed fit, made for everyday comfort.', rows: [
+    ['Premium Linen Khimar & Palazzo Set', 'Premium Linen', 1850, 2100, 'Bestseller', 'black,mustard,wine'],
+    ['China Linen Khimar & Palazzo', 'China Linen', 1650, 1900, null, 'navy,sand,black'],
     ['Printed Linen Khimar Set', 'Printed Linen', 1450, null, 'New', 'blush,ivory'],
-    ['Plain Linen Khimar & Plazzo', 'Soft Linen', 1550, 1750, null, 'beige,black,emerald'],
+    ['Plain Linen Khimar & Palazzo', 'Soft Linen', 1550, 1750, null, 'beige,black,emerald'],
     ['Floral Linen Khimar Set', 'Floral Linen', 1590, 1790, null, 'blush,lav,ivory'],
-    ['Striped Linen Khimar & Plazzo', 'Striped Linen', 1690, null, 'New', 'navy,sand'],
+    ['Striped Linen Khimar & Palazzo', 'Striped Linen', 1690, null, 'New', 'navy,sand'],
     ['Everyday Linen Khimar Set', 'Cotton Linen', 1390, 1590, null, 'black,wine,navy'],
-    ['Embroidered Linen Khimar & Plazzo', 'Embroidered Linen', 1990, 2290, 'New', 'ivory,beige'],
-    ['Pastel Linen Khimar & Plazzo', 'Linen Blend', 1750, 1950, null, 'lav,blush,sand'],
+    ['Embroidered Linen Khimar & Palazzo', 'Embroidered Linen', 1990, 2290, 'New', 'ivory,beige'],
+    ['Pastel Linen Khimar & Palazzo', 'Linen Blend', 1750, 1950, null, 'lav,blush,sand'],
     ['Double Layer Linen Khimar Set', 'Premium Linen', 1850, null, 'Bestseller', 'black,emerald'],
-    ['Long Premium Linen Khimar & Plazzo', 'Premium Linen', 1950, 2250, null, 'wine,mustard,black'] ] },
-  'Plain Jilbab': { sizes: SZ.jil, desc: 'A clean, plain cut with a smooth fall and full coverage.', rows: [
-    ['Classic Black Plain Jilbab', 'Premium Nida', 2350, 2650, 'Bestseller', 'black'],
-    ['Everyday Navy Plain Jilbab', 'Soft Nida', 2150, null, null, 'navy,black'],
-    ['Hooded Plain Jilbab', 'Korean Nida', 2650, 2950, 'New', 'black,wine,beige'],
-    ['Matte Nida Plain Jilbab', 'Matte Nida', 2450, 2750, null, 'black,emerald'],
-    ['Soft Crepe Plain Jilbab', 'Soft Crepe', 2250, 2550, null, 'wine,black,navy'],
-    ['Zipper Front Plain Jilbab', 'Premium Nida', 2550, null, 'New', 'black,sand'],
-    ['Two-Piece Plain Jilbab Set', 'Korean Nida', 2950, 3300, null, 'black,navy'],
-    ['Plain Jilbab with Pockets', 'Premium Nida', 2400, 2700, null, 'black,beige,lav'],
-    ['Lightweight Summer Plain Jilbab', 'Light Nida', 2050, 2350, null, 'sand,ivory,black'],
-    ['Wide Sleeve Plain Jilbab', 'Soft Nida', 2350, null, 'Bestseller', 'emerald,black'],
-    ['Eid Plain Jilbab Deluxe', 'Premium Crepe', 2850, 3200, 'New', 'wine,black,navy'] ] },
-  'Georgette Semi Khimar': { sizes: SZ.std, desc: 'Light, floaty and generously cut with a soft, non-sheer finish.', rows: [
-    ['Premium Cherry Georgette Semi Khimar', 'Cherry Georgette', 1350, 1550, 'Bestseller', 'blush,sand,ivory'],
-    ['Printed Georgette Semi Khimar', 'Printed Georgette', 1290, 1490, null, 'sand,blush'],
-    ['Double-Layer Georgette Semi Khimar', 'Georgette', 1450, null, 'New', 'black,wine,lav'],
-    ['Floral Georgette Semi Khimar', 'Floral Georgette', 1390, 1590, null, 'blush,ivory,lav'],
-    ['Plain Georgette Semi Khimar', 'Plain Georgette', 1190, 1390, null, 'black,navy,wine'],
-    ['Satin Border Georgette Semi Khimar', 'Satin Georgette', 1590, 1790, 'New', 'emerald,wine'],
-    ['Pearl Georgette Semi Khimar', 'Pearl Georgette', 1490, null, null, 'ivory,sand,blush'],
-    ['Pleated Georgette Semi Khimar', 'Pleated Georgette', 1550, 1750, null, 'lav,navy,black'],
-    ['Ombre Georgette Semi Khimar', 'Ombre Georgette', 1450, 1650, null, 'blush,lav'],
-    ['Lace Trim Georgette Semi Khimar', 'Lace Georgette', 1650, 1890, 'Bestseller', 'ivory,black'],
-    ['Long Cherry Georgette Semi Khimar', 'Cherry Georgette', 1450, 1650, null, 'sand,wine,beige'] ] },
-  'Floor Touch Jilbab': { sizes: SZ.jil, desc: 'Full length that falls gracefully to the floor, with wide, comfortable sleeves.', rows: [
+    ['Long Premium Linen Khimar & Palazzo', 'Premium Linen', 1950, 2250, null, 'wine,mustard,black'] ] },
+  'Solid Jilbab': { sizes: SZ.jil, desc: 'A clean, plain cut with a smooth fall and full coverage.', rows: [
+    ['Classic Black Solid Jilbab', 'Premium Nida', 2350, 2650, 'Bestseller', 'black'],
+    ['Everyday Navy Solid Jilbab', 'Soft Nida', 2150, null, null, 'navy,black'],
+    ['Hooded Solid Jilbab', 'Korean Nida', 2650, 2950, 'New', 'black,wine,beige'],
+    ['Matte Nida Solid Jilbab', 'Matte Nida', 2450, 2750, null, 'black,emerald'],
+    ['Soft Crepe Solid Jilbab', 'Soft Crepe', 2250, 2550, null, 'wine,black,navy'],
+    ['Zipper Front Solid Jilbab', 'Premium Nida', 2550, null, 'New', 'black,sand'],
+    ['Two-Piece Solid Jilbab Set', 'Korean Nida', 2950, 3300, null, 'black,navy'],
+    ['Solid Jilbab with Pockets', 'Premium Nida', 2400, 2700, null, 'black,beige,lav'],
+    ['Lightweight Summer Solid Jilbab', 'Light Nida', 2050, 2350, null, 'sand,ivory,black'],
+    ['Wide Sleeve Solid Jilbab', 'Soft Nida', 2350, null, 'Bestseller', 'emerald,black'],
+    ['Eid Solid Jilbab Deluxe', 'Premium Crepe', 2850, 3200, 'New', 'wine,black,navy'] ] },
+  'Georgette Semi-Long Khimar': { sizes: SZ.std, desc: 'Light, floaty and generously cut with a soft, non-sheer finish.', rows: [
+    ['Premium Cherry Georgette Semi-Long Khimar', 'Cherry Georgette', 1350, 1550, 'Bestseller', 'blush,sand,ivory'],
+    ['Printed Georgette Semi-Long Khimar', 'Printed Georgette', 1290, 1490, null, 'sand,blush'],
+    ['Double-Layer Georgette Semi-Long Khimar', 'Georgette', 1450, null, 'New', 'black,wine,lav'],
+    ['Floral Georgette Semi-Long Khimar', 'Floral Georgette', 1390, 1590, null, 'blush,ivory,lav'],
+    ['Plain Georgette Semi-Long Khimar', 'Plain Georgette', 1190, 1390, null, 'black,navy,wine'],
+    ['Satin Border Georgette Semi-Long Khimar', 'Satin Georgette', 1590, 1790, 'New', 'emerald,wine'],
+    ['Pearl Georgette Semi-Long Khimar', 'Pearl Georgette', 1490, null, null, 'ivory,sand,blush'],
+    ['Pleated Georgette Semi-Long Khimar', 'Pleated Georgette', 1550, 1750, null, 'lav,navy,black'],
+    ['Ombre Georgette Semi-Long Khimar', 'Ombre Georgette', 1450, 1650, null, 'blush,lav'],
+    ['Lace Trim Georgette Semi-Long Khimar', 'Lace Georgette', 1650, 1890, 'Bestseller', 'ivory,black'],
+    ['Extended Cherry Georgette Semi-Long Khimar', 'Cherry Georgette', 1450, 1650, null, 'sand,wine,beige'] ] },
+  'Printed Floor-Touch Jilbab': { sizes: SZ.jil, desc: 'Full length that falls gracefully to the floor, with wide, comfortable sleeves.', rows: [
     ['Floor-Touch Jilbab', 'Premium Nida', 2450, 2850, 'New', 'lav,navy,black'],
-    ['Floor Touch Nida Jilbab', 'Soft Nida', 2550, null, null, 'black,emerald'],
-    ['Floor Touch Embroidered Jilbab', 'Premium Crepe', 2950, 3350, 'Bestseller', 'wine,black'],
-    ['Floor Touch Crepe Jilbab', 'Soft Crepe', 2350, 2650, null, 'navy,black,beige'],
-    ['Floor Touch Butterfly Jilbab', 'Korean Nida', 2750, 3100, 'New', 'black,sand,wine'],
-    ['Floor Touch Printed Jilbab', 'Printed Georgette', 2250, 2550, null, 'lav,blush'],
-    ['Floor Touch Hooded Jilbab', 'Premium Nida', 2650, 2950, null, 'black,navy'],
-    ['Floor Touch Georgette Jilbab', 'Georgette', 2150, 2450, null, 'sand,ivory,blush'],
-    ['Floor Touch Pleated Jilbab', 'Pleated Nida', 2850, 3200, null, 'emerald,black'],
-    ['Everyday Floor Touch Jilbab', 'Soft Nida', 2050, 2350, null, 'black,navy,wine'],
-    ['Floor Touch Jilbab Deluxe', 'Premium Crepe', 3150, 3550, 'Bestseller', 'wine,emerald,black'] ] },
+    ['Floor-Touch Nida Jilbab', 'Soft Nida', 2550, null, null, 'black,emerald'],
+    ['Floor-Touch Embroidered Jilbab', 'Premium Crepe', 2950, 3350, 'Bestseller', 'wine,black'],
+    ['Floor-Touch Crepe Jilbab', 'Soft Crepe', 2350, 2650, null, 'navy,black,beige'],
+    ['Floor-Touch Butterfly Jilbab', 'Korean Nida', 2750, 3100, 'New', 'black,sand,wine'],
+    ['Floor-Touch Printed Jilbab', 'Printed Georgette', 2250, 2550, null, 'lav,blush'],
+    ['Floor-Touch Hooded Jilbab', 'Premium Nida', 2650, 2950, null, 'black,navy'],
+    ['Floor-Touch Georgette Jilbab', 'Georgette', 2150, 2450, null, 'sand,ivory,blush'],
+    ['Floor-Touch Pleated Jilbab', 'Pleated Nida', 2850, 3200, null, 'emerald,black'],
+    ['Everyday Floor-Touch Jilbab', 'Soft Nida', 2050, 2350, null, 'black,navy,wine'],
+    ['Floor-Touch Jilbab Deluxe', 'Premium Crepe', 3150, 3550, 'Bestseller', 'wine,emerald,black'] ] },
   'Signature Co-ord Set': { sizes: SZ.std, desc: 'A matching set with a tailored finish, ready for occasions and everyday wear.', rows: [
     ['Premium Dubai Cherry Co-ord Set', 'Dubai Cherry', 2950, 3400, 'Bestseller', 'white,wine'],
     ['Signature Embroidered Co-ord Set', 'Premium Crepe', 4650, 5400, 'New', 'emerald,wine'],
@@ -1132,9 +1177,9 @@ Object.entries(CATALOG).forEach(([category, c]) => c.rows.forEach(([name, fabric
     description: `${name} in ${fabric.toLowerCase()}. ${c.desc}` });
 }));
 
-const CATEGORIES = ['Linen Khimar & Plazzo', 'Plain Jilbab', 'Georgette Semi Khimar', 'Floor Touch Jilbab', 'Signature Co-ord Set', 'Fashion Scarf'];
-const CAT_LINES = { 'Linen Khimar & Plazzo': ['Linen Khimar', '& Plazzo'], 'Plain Jilbab': ['Plain', 'Jilbab'], 'Georgette Semi Khimar': ['Georgette', 'Semi Khimar'],
-  'Floor Touch Jilbab': ['Floor Touch', 'Jilbab'], 'Signature Co-ord Set': ['Signature', 'Co-ord Set'], 'Fashion Scarf': ['Fashion', 'Scarf'] };   // 2-line desktop nav labels
+const CATEGORIES = ['Linen Khimar & Palazzo', 'Solid Jilbab', 'Georgette Semi-Long Khimar', 'Printed Floor-Touch Jilbab', 'Signature Co-ord Set', 'Fashion Scarf'];
+const CAT_LINES = { 'Linen Khimar & Palazzo': ['Linen Khimar', '& Palazzo'], 'Solid Jilbab': ['Solid', 'Jilbab'], 'Georgette Semi-Long Khimar': ['Georgette', 'Semi-Long Khimar'],
+  'Printed Floor-Touch Jilbab': ['Printed', 'Floor-Touch Jilbab'], 'Signature Co-ord Set': ['Signature', 'Co-ord Set'], 'Fashion Scarf': ['Fashion', 'Scarf'] };   // 2-line desktop nav labels
 
 /* ==========================================================================
    REVIEWS — customer chat screenshots. Replace each `image` with your own
@@ -1190,7 +1235,8 @@ function renderNav() {
   $('#drawerLinks').innerHTML = `<li><button type="button" data-home class="hv w-full text-left min-h-[48px] px-4 rounded-xl font-semibold text-plum">Home</button></li>`
     + `<li><button type="button" id="drawerWish" class="hv w-full text-left min-h-[48px] px-4 rounded-xl font-semibold">Wishlist<span id="drawerWishCount" class="ml-1.5 text-sm font-medium text-ink/55" style="display:none">(0)</span></button></li>`
     + `<li class="h-px bg-plum/10 my-1.5 mx-2" aria-hidden="true"></li>`
-    + CATEGORIES.map(c => `<li><button data-cat="${esc(c)}" class="navcat hv w-full text-left min-h-[48px] px-4 rounded-xl font-semibold">${c}</button></li>`).join('');
+    + `<li role="presentation" class="px-4 pt-1.5 pb-0.5 text-[11px] font-semibold tracking-[.16em] uppercase text-ink/45 select-none">The Collection</li>`
+    + CATEGORIES.map(c => `<li><button data-cat="${esc(c)}" class="navcat hv w-full text-left min-h-[42px] px-4 rounded-xl font-semibold">${c}</button></li>`).join('');
   $$('.navcat').forEach(b => b.onclick = () => { toggleMenu(false); openCategory(b.dataset.cat); });
   $('#catBarList').innerHTML = ['All', ...CATEGORIES].map(c => `<li><button type="button" data-cat-bar="${esc(c)}" class="cat-link"${c === selectedCat ? ' aria-current="true"' : ''}>${c}</button></li>`).join('');
   $$('#catBarList .cat-link').forEach(b => b.onclick = () => {
@@ -1629,7 +1675,66 @@ let srTimer;
 $('#searchInput').addEventListener('input', () => { clearTimeout(srTimer); srTimer = setTimeout(renderSearch, 90); });
 $('#srList').addEventListener('click', e => { const b = e.target.closest('[data-sr]'); if (!b) return; const id = +b.dataset.sr; toggleSearch(false); setTimeout(() => openProduct(id), 220); });
 document.addEventListener('click', e => { if ($('#searchPanel').classList.contains('open') && !e.target.closest('#searchPanel, #searchBtn, #searchPill')) toggleSearch(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAuth(); closeRV(); closeQV(); closeCt(); closeWish(); closeCart(); toggleMenu(false); toggleSearch(false); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAuth(); closeRV(); closeQV(); closeCt(); closeWish(); closeCart(); closeVideo(); closeFooter(); toggleMenu(false); toggleSearch(false); } });
+
+/* ---------- Watch in Motion: a card opens its video in a popup ---------- */
+let vmT;
+function openVideo(fig) {
+  const vid = fig.querySelector('video'), src = fig.dataset.full || (vid && vid.getAttribute('src')) || '', pl = $('#vmVideo');
+  clearTimeout(vmT); $('#vmName').textContent = (fig.querySelector('.vid-name') || {}).textContent || 'Video';
+  $('#vmStage').classList.toggle('has', !!src);
+  if (src) { pl.muted = false; pl.src = src; pl.play().catch(() => {}); } else { pl.removeAttribute('src'); }
+  setLayer($('#vmOv'), true);
+}
+function closeVideo() {
+  if (!$('#vmOv').classList.contains('open')) return;
+  setLayer($('#vmOv'), false);
+  clearTimeout(vmT); vmT = setTimeout(() => { const pl = $('#vmVideo'); pl.pause(); pl.removeAttribute('src'); pl.load(); }, 360);   // stop after the fade-out
+}
+$('#vmClose').onclick = closeVideo; $('#vmOv').onclick = e => { if (e.target.id === 'vmOv') closeVideo(); };
+$('.vid-row').addEventListener('click', e => { const f = e.target.closest('.vid'); if (f) openVideo(f); });
+$('.vid-row').addEventListener('keydown', e => { const f = e.target.closest('.vid'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openVideo(f); } });
+
+/* ---------- Footer links popup ----------
+   FOOTER_PAGES is the data the popup renders. It is shaped so it can later be filled from the admin panel / an API:
+   { key: { title, placeholder?, sections: [ { heading?, paragraphs?: [html], items?: [html], ordered?: bool, links?: [{ label, href }] } ] } }
+   (sections may also be a function that returns that array). Text is trusted HTML: sanitise it on the server when it comes from the admin. */
+const FOOTER_PAGES = {
+  contact: { title: 'Contact Us', sections: () => [
+    { heading: 'Visit us', paragraphs: ['160/9, East Bengal Super Market, Sadarghat, Dhaka, Bangladesh, 1100'] },
+    { heading: 'Call or message us', paragraphs: ['We are happy to help you choose the right piece, check a size or follow up on an order.'],
+      links: [{ label: 'Call +880 1904-444704', href: 'tel:+8801904444704' }, { label: 'WhatsApp us', href: `https://wa.me/${WA_NUMBER}` }] } ] },
+  order: { title: 'Order Procedure', placeholder: true, sections: [
+    { heading: 'How to order', ordered: true, items: [
+      'Browse the collection and open the piece you like.',
+      'Choose your colour and size, then tap <b>Add to Cart</b> or <b>Buy Now</b>.',
+      'At checkout enter your phone number, name, address and city, and pick your delivery area.',
+      'Choose how to pay: Cash on Delivery, bKash or Nagad.',
+      'Tap <b>Confirm Order</b>. Our team will confirm it by phone or WhatsApp.',
+      'We dispatch your order and it arrives at your door.' ] } ] },
+  delivery: { title: 'Delivery Rules', sections: () => [{ items: POLICIES.shipping() }] },
+  return: { title: 'Return Policy', sections: () => [{ items: POLICIES.returns() }] },
+  terms: { title: 'Terms & Conditions', sections: () => [{ items: POLICIES.terms() }] },
+  privacy: { title: 'Privacy Policy', placeholder: true, sections: [
+    { heading: 'What we collect', paragraphs: ['Your name, phone number, delivery address and order details, only so we can confirm, deliver and support your order.'] },
+    { heading: 'How we use it', paragraphs: ['To process and deliver orders, contact you about them, and improve our service. We do not sell your information.'] },
+    { heading: 'Who we share it with', paragraphs: ['Only courier and payment partners, and only what they need to complete your delivery or payment.'] },
+    { heading: 'Your choices', paragraphs: ['You can ask us to correct or delete your details at any time by contacting us.'] } ] }
+};
+function openFooterPage(key) {
+  const pg = FOOTER_PAGES[key]; if (!pg) return;
+  const secs = typeof pg.sections === 'function' ? pg.sections() : pg.sections;
+  $('#flTitle').textContent = pg.title;
+  $('#flBody').innerHTML = secs.map(sc => `<section class="fl-sec">${sc.heading ? `<h3>${esc(sc.heading)}</h3>` : ''}`
+    + (sc.paragraphs || []).map(t => `<p>${t}</p>`).join('')
+    + (sc.items ? `<${sc.ordered ? 'ol' : 'ul'}>${sc.items.map(t => `<li>${t}</li>`).join('')}</${sc.ordered ? 'ol' : 'ul'}>` : '')
+    + (sc.links ? `<div class="fl-links">${sc.links.map(l => `<a class="pd-inq px-5" href="${l.href}"${l.href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${l.label}</a>`).join('')}</div>` : '')
+    + '</section>').join('') + (pg.placeholder ? '<p class="fl-note">This page is a placeholder and will be updated soon.</p>' : '');
+  $('#flBody').scrollTop = 0; setLayer($('#flOv'), true);
+}
+const closeFooter = () => setLayer($('#flOv'), false);
+$('#flClose').onclick = closeFooter; $('#flOv').onclick = e => { if (e.target.id === 'flOv') closeFooter(); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-fl]'); if (b) openFooterPage(b.dataset.fl); });
 
 let tt;
 function toast(msg) {
@@ -1715,8 +1820,8 @@ if (SUPABASE_URL && SUPABASE_ANON_KEY) getSB().then(c => c && c.auth.getSession(
 
 
 /* ---------- category pages: curtain transition + dedicated collection view ---------- */
-const CAT_INFO = { 'Linen Khimar & Plazzo': 'Breathable linen khimars with matching plazzo for everyday comfort.', 'Plain Jilbab': 'Clean, plain jilbabs in soft nida and crepe, made to last.',
-  'Georgette Semi Khimar': 'Light, floaty semi-long khimars in printed and plain georgette.', 'Floor Touch Jilbab': 'Full-length jilbabs that fall gracefully to the floor.',
+const CAT_INFO = { 'Linen Khimar & Palazzo': 'Breathable linen khimars with matching palazzo for everyday comfort.', 'Solid Jilbab': 'Clean, solid-colour jilbabs in soft nida and crepe, made to last.',
+  'Georgette Semi-Long Khimar': 'Light, floaty semi-long khimars in printed and plain georgette.', 'Printed Floor-Touch Jilbab': 'Full-length jilbabs that fall gracefully to the floor.',
   'Signature Co-ord Set': 'Matching kameez, palazzo and scarf sets for occasions and everyday wear.',
   'Fashion Scarf': 'Lightweight chiffon, georgette and satin scarves to style your look every day.' };
 let catCur = null, wanted = null, routing = false, homeY = 0, pdOrigin = null;   // pdOrigin: the list (home / category) the product was opened from, and its scroll position
@@ -1883,14 +1988,12 @@ function renderProduct(p) {
         <button type="button" data-wish="${p.id}" class="wish-btn hv badge-glass ml-1 min-h-[46px] min-w-[46px] rounded-full grid place-items-center text-plum" aria-pressed="false" aria-label="Add to wishlist"><i data-lucide="heart" class="w-5 h-5"></i></button></div>
       <div class="pd-cta grid grid-cols-2 gap-3 mt-5"><button type="button" id="pdAdd" class="min-h-[52px] rounded-full badge-glass text-plum font-semibold hv">Add to Cart</button><button type="button" id="pdBuy" class="btn-shine min-h-[52px] rounded-full bg-plum text-white font-semibold">Buy Now</button></div>
       <div class="pd-inqrow grid grid-cols-2 gap-3 mt-3"><a id="pdWa" href="#" target="_blank" rel="noopener noreferrer" class="pd-inq"><i data-lucide="message-circle" class="w-[18px] h-[18px]"></i> WhatsApp</a><a id="pdCall" href="tel:${STORE_PHONE}" class="pd-inq" aria-label="Call Niqabe on +880 1904-444704"><i data-lucide="phone" class="w-[18px] h-[18px]"></i> Call us</a></div>
-      <ul class="pd-trust"><li><i data-lucide="truck" class="w-4 h-4"></i> Free delivery above ${fmt(FREE_SHIP)}</li><li><i data-lucide="banknote" class="w-4 h-4"></i> Cash on delivery</li><li><i data-lucide="refresh-cw" class="w-4 h-4"></i> Easy size exchange</li></ul>
     </div>
   </div>
   <section class="acc mt-10 sm:mt-14" aria-label="Product information">
     ${accItem('accDesc', 'Description', desc, false)}
     ${accItem('accShip', 'Shipping &amp; Delivery Policy', bullets(POLICIES.shipping()), false)}
     ${accItem('accRet', 'Return &amp; Exchange Policy', bullets(POLICIES.returns()), false)}
-    ${accItem('accTerms', 'Terms &amp; Conditions', bullets(POLICIES.terms()), false)}
     ${accItem('accReviews', 'Customer Reviews', rvBody, false, ` <span class="acc-meta">${stars(avg)} ${avg.toFixed(1)} (${rv.length})</span>`)}
   </section>
   ${rel.length ? `<section class="mt-14 sm:mt-20" aria-label="Related products">
@@ -2024,6 +2127,20 @@ function initHero() {
   new ResizeObserver(() => { const w = W(); if (!w) return; sc.style.scrollSnapType = 'none'; sc.scrollLeft = v * w; requestAnimationFrame(() => { sc.style.scrollSnapType = ''; paint(); }); }).observe(sc);
   if (W()) sc.scrollLeft = v * W();                   // start on the real first slide (not on the copy of the last one)
   paint();
+  /* auto-advance every 3 seconds. Any manual action (dot, arrow, swipe, drag, key, wheel) restarts the countdown;
+     it rests while the banner is hovered, the tab is hidden or the banner is off screen. */
+  if (loop && !reduceMotion) {
+    let timer, onScreen = true, held = false;
+    const arm = () => { clearTimeout(timer); timer = setTimeout(tick, 3000); };
+    function tick() { if (onScreen && !held && !document.hidden && !down && !touching && W() > 0) step(1); arm(); }
+    ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(ev => sc.addEventListener(ev, arm, { passive: true }));
+    [dots, prev, next].forEach(el => el.addEventListener('click', arm));
+    const wrap = sc.closest('.hero-wrap') || sc;
+    wrap.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') held = true; });
+    wrap.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { held = false; arm(); } });
+    new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) arm(); }, { threshold: .3 }).observe(sc);
+    arm();
+  }
 }
 
 /* ---------- video showcase: hide the placeholder once a source plays; play only while on screen ---------- */
