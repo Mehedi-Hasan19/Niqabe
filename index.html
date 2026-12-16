@@ -1234,7 +1234,7 @@ function setLayer(el, open) {
 function renderNav() {
   $('#drawerLinks').innerHTML = `<li><button type="button" data-home class="hv w-full text-left min-h-[48px] px-4 rounded-xl font-semibold text-plum">Home</button></li>`
     + `<li><button type="button" id="drawerWish" class="hv w-full text-left min-h-[48px] px-4 rounded-xl font-semibold">Wishlist<span id="drawerWishCount" class="ml-1.5 text-sm font-medium text-ink/55" style="display:none">(0)</span></button></li>`
-    + `<li class="h-px bg-plum/30 my-1.5 mx-2" aria-hidden="true"></li>`
+    + `<li class="my-1.5 mx-2" style="height:1px;background:rgba(90,18,51,.35)" aria-hidden="true"></li>`
     + `<li role="presentation" class="px-4 pt-1.5 pb-0.5 text-[11px] font-semibold tracking-[.16em] uppercase text-ink/45 select-none">The Collection</li>`
     + CATEGORIES.map(c => `<li><button data-cat="${esc(c)}" class="navcat hv w-full text-left min-h-[42px] px-4 rounded-xl font-semibold">${c}</button></li>`).join('');
   $$('.navcat').forEach(b => b.onclick = () => { toggleMenu(false); openCategory(b.dataset.cat); });
